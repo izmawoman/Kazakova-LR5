@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Объявление типа документа - указывает браузеру, что это HTML5 документ -->
+
+<html>
+<!-- Корневой элемент HTML документа -->
+
+<head>
+  <!-- Начало секции head - содержит мета-информацию о документе -->
+  
+  <meta charset="UTF-8">
+  <!-- Устанавливает кодировку документа UTF-8, поддерживающую все международные символы -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Настройка области просмотра для адаптивного дизайна на мобильных устройствах -->
+  <!-- width=device-width - ширина равна ширине экрана устройства -->
+  <!-- initial-scale=1.0 - начальный масштаб 100% -->
+
+  <title>Roboflow + Replit Example</title>
+  <!-- Заголовок страницы, отображаемый на вкладке браузера -->
+
+  <!-- Load roboflow.js, the script that will handle loading and running our computer vision model in the browser -->
+  <!-- Загрузка inferencejs - библиотеки для запуска моделей компьютерного зрения в браузере -->
+  <script src="https://cdn.jsdelivr.net/npm/inferencejs"></script>
+  
+  <!-- Подключение внешнего CSS файла со стилями для страницы -->
+  <link rel="stylesheet" href="/static/styles.css" />
+
+  <script>
+    // Начало встроенного JavaScript блока
+    
+    // Replace the key below with your Roboflow publishable key
+    // Публичный ключ Roboflow для доступа к API (замените на свой при необходимости)
+    var publishable_key = "rf_l8GLzZgLQL6gZLAin1iU";
+
+    // Change these values to set your model name, version, and the
+    // confidence threshold that must be met for the model to return
+    // a prediction.
+
+    // We recommend setting a low CONFIDENCE_THRESHOLD value while testing
+    // and filtering out predictions by confidence level using the
+    //"Prediction Confidence %" filter
+
+    // Порог уверенности модели (10%) - низкое значение для тестирования
+    const CONFIDENCE_THRESHOLD = 0.1;
+    // Название предобученной модели COCO от Microsoft
+    const MODEL_NAME = "microsoft-coco";
+    // Версия модели (9 - последняя версия COCO модели)
+    const MODEL_VERSION = 9;
+  </script>
+</head>
+<!-- Конец секции head, начало тела документа -->
+
+<body>
+  <!-- Основное содержимое страницы -->
+  
+  <main>
+    <!-- Главный контейнер для основного контента (семантическая разметка) -->
+    
+    <h1>Roboflow + Replit Web Example 🚀</h1>
+    <!-- Заголовок первого уровня с эмодзи ракеты -->
+
+    <p>Roboflow enables you to build and run custom computer vision models in your browser, on your device (i.e. NVIDIA
+      Jetson, Luxonis OAK, via Docker), and via API.
+    </p>
+    <!-- Абзац с описанием возможностей Roboflow -->
+
+    <p>The below example runs <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">Microsoft's
+        COCO</a> model to identify common objects, which is one of 50,000 open source models ready to use on <a
+        href="https://universe.roboflow.com">Roboflow Universe</a></p>
+    <!-- Абзац с ссылками на модель COCO и Roboflow Universe -->
+
+    <p>Using the demo below, you can identify <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">80
+        different objects</a> using your webcam, from people to chairs to cups.</p>
+    <!-- Абзац с описанием возможностей демо (80 типов объектов) -->
+
+    <p id="loading">Loading...</p>
+    <!-- Параграф для отображения статуса загрузки с уникальным идентификатором loading -->
+
+    <!-- The canvas below is required -->
+    <!-- Секция с виджетом инференса -->
+    <section class="infer-widget">
+      <!-- Элемент canvas - обязателен для отрисовки рамок с предсказаниями -->
+      <!-- Ширина 640px, высота 480px, идентификатор video_canvas -->
+      <canvas width="640" height="480" id="video_canvas"></canvas>
+    </section>
+
+    <!-- Секция настроек (ползунок уверенности) -->
+    <section id="settings">
+      <!-- Подпись для ползунка -->
+      <label for="confidence">Prediction Confidence %</label><br>
+      <!-- HTML переключатель (ползунок) -->
+      <!-- min=1 - минимальное значение 1% -->
+      <!-- max=100 - максимальное значение 100% -->
+      <!-- value=60 - значение по умолчанию 60% -->
+      <!-- class="slider" - класс для CSS стилизации -->
+      <!-- id="confidence" - уникальный идентификатор для доступа из JavaScript -->
+      <input type="range" min="1" max="100" value="60" class="slider" id="confidence">
+    </section>
+
+    <!-- Секция с полезными ссылками -->
+    <section class="links">
+      <!-- Ссылка на руководство по созданию пользовательской модели -->
+      <!-- styled-button - класс для стилизации как кнопки -->
+      <a href="https://blog.roboflow.com/getting-started-with-roboflow/" class="styled-button">Build a Custom Model</a>
+      
+      <!-- Ссылка на Roboflow Universe с 50,000+ моделями и датасетами -->
+      <!-- styled-button-turqouise - дополнительный класс для бирюзового цвета -->
+      <a href="https://universe.roboflow.com" class="styled-button styled-button-turqouise">Explore 50k+
+        Models and Datasets</a>
+    </section>
+    <!-- Load our application logic -->
+    <!-- Подключение основного JavaScript файла с логикой приложения -->
+    <script src="/static/script.js"></script>
+  </main>
+</body>
+<!-- Конец тела документа -->
+
+</html>
+<!-- Конец HTML документа -->
