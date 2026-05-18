@@ -1,37 +1,38 @@
 # The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
-run = "python3 main.py"
+run = "python3 main.py"                    # Команда запуска приложения при нажатии кнопки Run: стартует main.py через интерпретатор python3
 
 # The primary language of the repl. There can be others, though!
-language = "python3"
-entrypoint = "main.py"
+language = "python3"                       # Основной язык проекта (Python 3), влияет на инструменты и подсветку синтаксиса
+entrypoint = "main.py"                     # Точка входа проекта: файл, который считается главным и открывается по умолчанию
+
 # A list of globs that specify which files and directories should
 # be hidden in the workspace.
-hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"]
-modules = ["python-3.10"]
+hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"]  # Список служебных файлов и каталогов, скрываемых в файловом менеджере Replit
+modules = ["python-3.10"]                  # Модуль окружения Replit с интерпретатором Python 3.10, используемым для запуска кода
 
 # Specifies which nix channel to use when building the environment.
 [nix]
-channel = "stable-22_11"
-packages = ["gdb"]
+channel = "stable-22_11"                   # Версия Nix‑канала (снимок репозитория пакетов), фиксирующая состав системных пакетов
+packages = ["gdb"]                         # Дополнительные системные пакеты Nix; здесь подключается отладчик gdb
 
-[env]
+[env]                                      # Секция для переменных окружения (API‑ключи, настройки); в шаблоне оставлена пустой
 
 # Enable unit tests. This is only supported for a few languages.
 [unitTest]
-language = "python3"
+language = "python3"                       # Язык, используемый системой для запуска модульных тестов (Python)
 
 # These are the files that need to be preserved when this 
 # language template is used as the base language template
 # for Python repos imported from GitHub
 [gitHubImport]
-requiredFiles = [".replit", "replit.nix", ".config", "venv"]
+requiredFiles = [".replit", "replit.nix", ".config", "venv"]  # Файлы и каталоги, которые должны сохраняться при импорте проекта из GitHub
 
 [deployment]
-run = ["sh", "-c", "python3 main.py"]
+run = ["sh", "-c", "python3 main.py"]      # Команда запуска приложения при деплое: оболочка sh выполняет python3 main.py
 
 [[ports]]
-localPort = 5000
-externalPort = 80
+localPort = 5000                           # Локальный порт внутри реплики, на котором слушает Flask‑приложение
+externalPort = 80                          # Внешний HTTP‑порт, по которому приложение доступно через браузер
 
 [agent]
-expertMode = true
+expertMode = true                          # Включение расширенного (экспертного) режима встроенного помощника Replit

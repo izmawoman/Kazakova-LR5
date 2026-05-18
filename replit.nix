@@ -1,6 +1,6 @@
-{ pkgs }: {
-  deps = [
-    pkgs.replitPackages.prybar-python310
-    pkgs.replitPackages.stderred
+{ pkgs }: {                       # Объявление функции Nix, принимающей набор пакетов pkgs
+  deps = [                        # Определение списка системных зависимостей окружения (deps)
+    pkgs.replitPackages.prybar-python310  # Пакет интерпретатора Python 3.10, адаптированный под инфраструктуру Replit
+    pkgs.replitPackages.stderred          # Пакет для перехвата и форматирования потока stderr (подсветка и оформление ошибок)
   ];
 }
